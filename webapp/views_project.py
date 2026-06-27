@@ -1,9 +1,10 @@
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy, reverse
+from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from webapp.models import Project, Issue
-from webapp.forms import ProjectForm, IssueForm
 from django.contrib.auth.mixins import LoginRequiredMixin
+from webapp.models import Project, Issue
+from webapp.forms import ProjectForm, IssueForm, ProjectUserForm
 
 
 class ProjectListView(ListView):
@@ -82,3 +83,17 @@ class IssueCreateInProjectView(LoginRequiredMixin, CreateView):
         context = super().get_context_data(**kwargs)
         context['project'] = get_object_or_404(Project, pk=self.kwargs['pk'])
         return context
+
+class ProjectUsersView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        project = get_object_or_404(Project, pk=pk)
+        form = ProjectUserForm(initial={'users': project.users.all()})
+        return render(request, 'projects/project_users.html', {'project': project, 'form': form})
+
+    def post(self, request, pk):
+        project = get_object_or_404(Project, pk=pk)
+        form = ProjectUserForm(request.POST)
+        if form.is_valid():
+            project.users.set(form.cleaned_data['users'])
+            return redirect('project_detail', pk=project.pk)
+        return render(request, 'projects/project_users.html', {'project': project, 'form': form})

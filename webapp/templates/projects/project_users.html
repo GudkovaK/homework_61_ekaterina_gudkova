@@ -1,0 +1,10 @@
+{% extends 'webapp/base.html' %}
+{% block content %}
+<h4 class="mb-3">Пользователи проекта {{ project.name }}</h4>
+<form method="post" style="max-width: 400px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'project_detail' project.pk %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
