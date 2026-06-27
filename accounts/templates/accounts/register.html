@@ -1,0 +1,10 @@
+{% extends 'webapp/base.html' %}
+{% block content %}
+<h4 class="mb-3">Регистрация</h4>
+<form method="post" style="max-width: 400px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+    <a href="{% url 'login' %}" class="btn btn-secondary">Войти</a>
+</form>
+{% endblock %}
