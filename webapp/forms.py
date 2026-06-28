@@ -1,6 +1,7 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from webapp.models import Status, Type, Issue, Project
+from django.contrib.auth.models import User
 
 def validate_summary_length(value):
     if len(value) < 5:
